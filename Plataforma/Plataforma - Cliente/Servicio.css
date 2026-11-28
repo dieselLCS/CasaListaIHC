@@ -540,6 +540,29 @@ ol {
   font-weight: 700;
 }
 
+.tipo-vacio {
+  margin-top: 22px;
+  padding: 34px 24px;
+  border: 2px dashed var(--borde);
+  border-radius: 14px;
+  font-size: 19px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--slate);
+}
+
+.acciones-siguiente {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.error-seleccion {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--rojo);
+}
+
 .btn-next {
   width: 100%;
   min-height: 78px;
@@ -737,6 +760,17 @@ ol {
   .icono-tipo.vacio::after { font-size: 6px; }
 
   .type-title { font-size: 10.5px; }
+
+  .tipo-vacio {
+    margin-top: 10px;
+    padding: 18px 14px;
+    border-width: 1px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .acciones-siguiente { gap: 8px; }
+  .error-seleccion { font-size: 12px; }
 
   .btn-next {
     min-height: 50px;

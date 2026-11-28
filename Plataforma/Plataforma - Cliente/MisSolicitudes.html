@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis solicitudes | CasaLista</title>
+  <link rel="icon" href="assets/IconoLogo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="MisSolicitudes.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="header">
+      <a href="Servicio.html" class="logo" aria-label="CasaLista, inicio">
+        <img class="logo-icon" src="assets/IconoLogo.png" alt="">
+        <span class="logo-text">Casa<span>Lista</span></span>
+      </a>
+
+      <div class="user-menu">
+        <a class="icon-btn" href="MisSolicitudes.html" aria-label="Mis solicitudes" aria-current="page">
+          <span class="icono-slot icono-campana"><img src="assets/iconos/IconoCampana.png" alt=""></span>
+          <span class="punto-aviso" id="puntoAviso" hidden></span>
+        </a>
+
+        <div class="profile">
+          <button class="profile-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+            <span class="avatar">M</span>
+            <span class="user-name">Maribel</span>
+            <span class="icono-slot icono-chevron"><img src="assets/iconos/IconoFlechaAbajo.png" alt=""></span>
+          </button>
+
+          <ul class="dropdown" id="profileMenu" role="menu" hidden>
+            <li role="none">
+              <a role="menuitem" href="#" class="dropdown-item item-perfil">
+                <span class="icono-slot icono-menu"><img src="assets/iconos/IconoPerfil.png" alt=""></span>
+                Perfil
+              </a>
+            </li>
+            <li role="none">
+              <a role="menuitem" href="#" class="dropdown-item">
+                <span class="icono-slot icono-menu"><img src="assets/iconos/IconoReportar.png" alt=""></span>
+                Reportar
+              </a>
+            </li>
+            <li role="none">
+              <a role="menuitem" href="../auth/IniciarSesion.html" class="dropdown-item item-salir">
+                <span class="icono-slot icono-menu"><img src="assets/iconos/IconoCerrarSesion.png" alt=""></span>
+                Cerrar Sesion
+              </a>
+            </li>
+            <li role="none">
+              <a role="menuitem" href="../Plataforma - Profesional/Panel.html" class="dropdown-item">
+                <span class="icono-slot icono-menu"><img src="assets/iconos/IconoProfesional.png" alt=""></span>
+                Como Profesional
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="titulo-fila">
+        <a href="Servicio.html" class="btn-atras" aria-label="Volver al inicio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <h1 class="page-title">Mis solicitudes</h1>
+      </div>
+      <p class="page-subtitle">Gestiona las propuestas de tus servicios y revisa tu historial</p>
+
+      <div class="tabs" role="tablist" aria-label="Secciones de mis solicitudes">
+        <button type="button" class="tab activo" role="tab" id="tabPropuestas" aria-selected="true" aria-controls="panelPropuestas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11l3-3a2.5 2.5 0 0 1 3.5 0l5 5"/><path d="M2 12l4-4 3 1"/><path d="M22 12l-4.5 4.5a2 2 0 0 1-2.8 0L8 10"/><path d="M6 14l2.5 2.5M9 16l2 2M12 17.5l1.2 1.2"/></svg>
+          Propuestas
+          <span class="tab-contador" id="contadorPropuestas"></span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tabHistorial" aria-selected="false" aria-controls="panelHistorial" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          Historial
+        </button>
+      </div>
+
+      <section class="panel-tab" id="panelPropuestas" role="tabpanel" aria-labelledby="tabPropuestas">
+        <ul class="lista-solicitudes" id="listaPropuestas"></ul>
+
+        <div class="fin-lista">
+          <p class="fin-titulo">No hay más solicitudes</p>
+          <p>Cuando solicites un servicio, lo verás aquí.</p>
+          <a class="btn-solicitar" href="Servicio.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            Solicitar un servicio
+          </a>
+        </div>
+      </section>
+
+      <section class="panel-tab" id="panelHistorial" role="tabpanel" aria-labelledby="tabHistorial" hidden>
+        <ul class="lista-historial" id="listaHistorial"></ul>
+
+        <div class="fin-lista">
+          <p class="fin-titulo">Aquí verás el historial de tus solicitudes</p>
+          <a class="btn-solicitar" href="Servicio.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            Solicitar un servicio
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="confirmacion" id="confirmacion" aria-labelledby="tituloConfirmacion" aria-describedby="textoConfirmacion">
+    <div class="confirmacion-contenido">
+      <span class="confirmacion-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </span>
+      <h2 id="tituloConfirmacion">¡Propuesta aceptada!</h2>
+      <p id="textoConfirmacion"></p>
+      <div class="confirmacion-precio">
+        <span>Precio acordado</span>
+        <strong id="precioConfirmacion"></strong>
+      </div>
+      <ul class="confirmacion-datos">
+        <li><span class="icono-slot icono-dato"><img src="assets/iconos/IconoCalendario.png" alt=""></span><span id="fechaConfirmacion"></span></li>
+        <li><span class="icono-slot icono-dato"><img src="assets/iconos/IconoProfesional.png" alt=""></span><span id="codigoConfirmacion"></span></li>
+      </ul>
+      <button type="button" class="btn btn-primario" id="btnVerHistorial">Ver en mi historial</button>
+      <button type="button" class="btn-texto" id="btnSeguir">Seguir revisando propuestas</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastTexto"></span>
+    <button type="button" class="toast-accion" id="toastAccion" hidden>Deshacer</button>
+  </div>
+
+  <script src="MisSolicitudes.js"></script>
+</body>
+</html>

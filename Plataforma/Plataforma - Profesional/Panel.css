@@ -526,6 +526,56 @@ ol {
   color: var(--teal);
 }
 
+.acciones-tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.btn-rechazar {
+  border: 1.5px solid #efc7c7;
+  color: var(--rojo);
+}
+
+.btn-rechazar:hover {
+  border-color: var(--rojo);
+  background: #fdf3f3;
+}
+
+.solicitud.rechazada {
+  border-style: dashed;
+  background: #fafbfc;
+}
+
+.solicitud.rechazada > :not(.rechazo-aviso) {
+  display: none;
+}
+
+.rechazo-aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--slate);
+}
+
+.btn-deshacer {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.btn-deshacer:hover {
+  background: var(--teal-fondo);
+}
+
+.btn-deshacer:focus-visible {
+  outline: 3px solid rgba(11, 110, 99, 0.45);
+  outline-offset: 3px;
+}
+
 .btn-aceptar {
   background: var(--teal);
   color: var(--blanco);
@@ -838,7 +888,11 @@ ol {
   .icono-meta { width: 13px; height: 13px; }
 
   .solicitud-acciones { margin-top: 12px; gap: 10px; }
+  .acciones-tres { gap: 8px; }
   .btn-sm { min-height: 40px; font-size: 13px; border-radius: 8px; }
+  .acciones-tres .btn-sm { font-size: 12.5px; padding: 0 4px; }
+  .rechazo-aviso,
+  .btn-deshacer { font-size: 12.5px; }
 
   .proximo {
     margin-top: 12px;
