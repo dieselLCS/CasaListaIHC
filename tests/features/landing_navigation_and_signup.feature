@@ -1,34 +1,56 @@
 # language: es
 
-Característica: Navegación y registro desde la página principal
-
-  @US01
-  Escenario: Visualizar la propuesta de valor
-    Dado que el usuario ingresa a la página principal de CasaLista
-    Cuando se carga el Landing Page
-    Entonces el sistema debe mostrar la propuesta de valor de CasaLista
+Característica: Navegación y landing page de CasaLista
+  Como visitante de CasaLista
+  Quiero navegar por la página principal y acceder a las opciones disponibles
+  Para conocer los servicios y registrarme si lo necesito
 
   @US02
-  Escenario: Navegar por las secciones de la página principal
-    Dado que el usuario se encuentra en el Landing Page
-    Cuando selecciona una sección del menú de navegación
-    Entonces el sistema debe dirigirlo a la sección correspondiente
+  Escenario: Navegar desde el menú móvil
+    Dado que el visitante se encuentra en la landing page desde un celular
+    Cuando abre el menú de navegación
+    Y selecciona una sección de la página
+    Entonces el sistema debe desplazarse hasta la sección seleccionada
+    Y el menú debe cerrarse
+    Y el visitante debe poder continuar navegando por la página
 
   @US04
-  Escenario: Consultar los servicios disponibles
-    Dado que el usuario se encuentra en el Landing Page
-    Cuando ingresa a la sección de servicios
-    Entonces el sistema debe mostrar los servicios disponibles
-    Y debe incluir el servicio de limpieza robotizada
+  Escenario: Mostrar un mensaje cuando el correo ingresado es inválido
+    Dado que el visitante se encuentra en el formulario que solicita su correo electrónico
+    Cuando ingresa el correo "abc"
+    Y intenta continuar
+    Entonces el sistema debe mostrar el mensaje "Ingresa un correo electrónico válido."
+    Y debe impedir que continúe con un correo inválido
 
-  @US05
-  Escenario: Iniciar el registro desde la página principal
-    Dado que el usuario se encuentra en el Landing Page
-    Cuando selecciona la opción para crear una cuenta
-    Entonces el sistema debe permitirle iniciar el proceso de registro
+  @US13
+  Escenario: Mostrar el botón para profesionales en la versión móvil
+    Dado que el visitante se encuentra en la landing page desde un celular
+    Cuando navega hasta la sección "Para profesionales"
+    Entonces el sistema debe mostrar el botón "Conoce cómo ofrecer tus servicios en CasaLista"
 
-  @US07
-  Escenario: Validar el formato del correo electrónico
-    Dado que el usuario se encuentra en el formulario de registro inicial
-    Cuando ingresa un correo electrónico con formato inválido
-    Entonces el sistema debe mostrar un mensaje de validación
+  @US14
+  Escenario: Mostrar el botón de registro en la sección para profesionales
+    Dado que el visitante se encuentra en la sección "Para profesionales"
+    Cuando revisa las opciones disponibles
+    Entonces el sistema debe mostrar un botón para registrarse como profesional
+
+  @US17
+  Escenario: Solicitar autenticación al seleccionar un servicio
+    Dado que el visitante se encuentra en la landing page
+    Cuando selecciona una tarjeta de servicio
+    Entonces el sistema debe solicitarle iniciar sesión o crear una cuenta
+
+  @US24
+  Escenario: Abrir el chat de CasaLista mediante WhatsApp
+    Dado que el visitante se encuentra en la landing page
+    Cuando selecciona la opción "Escríbenos por WhatsApp"
+    Entonces el sistema debe abrir un enlace de WhatsApp
+    Y debe dirigir al visitante al chat de CasaLista
+
+  @US28
+  Escenario: Abrir los documentos de términos y privacidad
+    Dado que el visitante se encuentra en la landing page
+    Cuando selecciona el enlace de Términos y Condiciones
+    Entonces el sistema debe abrir el documento correspondiente
+    Cuando selecciona el enlace de Política de Privacidad
+    Entonces el sistema debe abrir el documento correspondiente

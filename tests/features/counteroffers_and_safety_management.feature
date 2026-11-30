@@ -1,40 +1,44 @@
 # language: es
 
-Característica: Gestión de contraofertas y seguridad
+Característica: Contraofertas y gestión segura de solicitudes
+  Como cliente de CasaLista
+  Quiero revisar las contraofertas y gestionar mis solicitudes
+  Para elegir un profesional y mantener el control de mis servicios
+
+  @US37
+  Escenario: Revisar una contraoferta de un profesional
+    Dado que el cliente tiene una solicitud publicada
+    Y un profesional envió una contraoferta
+    Cuando el cliente abre la sección de contraofertas
+    Entonces el sistema debe mostrar la contraoferta del profesional
+    Y debe mostrar el monto propuesto
+    Y debe permitir al cliente revisar la propuesta
+
+  @US37
+  Escenario: Aceptar una contraoferta
+    Dado que el cliente se encuentra revisando una contraoferta
+    Cuando acepta la contraoferta del profesional
+    Entonces el sistema debe registrar la aceptación
+    Y debe actualizar el estado de la solicitud
+
+  @US37
+  Escenario: Rechazar una contraoferta
+    Dado que el cliente se encuentra revisando una contraoferta
+    Cuando rechaza la contraoferta del profesional
+    Entonces el sistema debe registrar el rechazo
+    Y la contraoferta no debe quedar aceptada
 
   @US23
-  Escenario: Consultar el estado de una solicitud
-    Dado que el cliente tiene una solicitud de servicio registrada
-    Cuando ingresa a la sección de sus solicitudes
-    Entonces el sistema debe mostrar el estado actual de la solicitud
+  Escenario: Consultar las solicitudes del cliente
+    Dado que el cliente inició sesión en CasaLista
+    Cuando selecciona "Consultar mis solicitudes"
+    Entonces el sistema debe mostrar la lista de solicitudes del cliente
+    Y debe mostrar el estado de cada solicitud
 
-  @US24
-  Escenario: Recibir una notificación de contraoferta
-    Dado que un profesional ha enviado una contraoferta a la solicitud del cliente
-    Cuando el sistema recibe la contraoferta
-    Entonces el cliente debe recibir una notificación sobre la propuesta
-
-  @US25
-  Escenario: Aceptar una contraoferta
-    Dado que el cliente ha recibido una contraoferta
-    Cuando selecciona la opción para aceptar la propuesta
-    Entonces el sistema debe registrar la aceptación de la contraoferta
-
-  @US25
-  Escenario: Rechazar una contraoferta
-    Dado que el cliente ha recibido una contraoferta
-    Cuando selecciona la opción para rechazar la propuesta
-    Entonces el sistema debe registrar el rechazo de la contraoferta
-
-  @US26
-  Escenario: Visualizar el perfil del profesional
-    Dado que el cliente visualiza una contraoferta de un profesional
-    Cuando selecciona el perfil del profesional
-    Entonces el sistema debe mostrar la información de su perfil
-
-  @US27
-  Escenario: Reportar suplantación de identidad
-    Dado que el cliente identifica un posible caso de suplantación de identidad
-    Cuando selecciona la opción para reportar al profesional
-    Y indica que el motivo del reporte es suplantación de identidad
-    Entonces el sistema debe registrar el reporte correspondiente
+  @US23
+  Escenario: Mostrar un mensaje cuando el cliente no tiene solicitudes
+    Dado que el cliente inició sesión en CasaLista
+    Y no tiene solicitudes registradas
+    Cuando selecciona "Consultar mis solicitudes"
+    Entonces el sistema debe mostrar un mensaje indicando que no tiene solicitudes
+    Y la página no debe aparecer vacía
