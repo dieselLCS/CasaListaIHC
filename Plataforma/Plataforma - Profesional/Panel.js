@@ -95,9 +95,43 @@ function marcarRespondida(tarjeta, mensaje) {
   actualizarContador();
 }
 
+function rechazar(tarjeta) {
+  const titulo = tarjeta.querySelector(".solicitud-info h3").textContent.trim();
+  tarjeta.classList.add("rechazada", "respondida");
+
+  const aviso = document.createElement("div");
+  aviso.className = "rechazo-aviso";
+  const texto = document.createElement("p");
+  texto.textContent = `Rechazaste «${titulo}». Ya no aparecerá en tu lista.`;
+  const deshacer = document.createElement("button");
+  deshacer.type = "button";
+  deshacer.className = "btn-deshacer";
+  deshacer.textContent = "Deshacer";
+  aviso.append(texto, deshacer);
+  tarjeta.appendChild(aviso);
+  actualizarContador();
+  deshacer.focus();
+  avisar("Solicitud rechazada.");
+
+  const temporizador = setTimeout(() => {
+    tarjeta.remove();
+    actualizarContador();
+  }, 6000);
+
+  deshacer.addEventListener("click", () => {
+    clearTimeout(temporizador);
+    aviso.remove();
+    tarjeta.classList.remove("rechazada", "respondida");
+    actualizarContador();
+    tarjeta.querySelector(".btn-rechazar").focus();
+  });
+}
+
 document.querySelectorAll(".solicitud").forEach((tarjeta, indice) => {
   const acciones = tarjeta.querySelector(".solicitud-acciones");
   const monto = tarjeta.querySelector(".precio-monto").textContent;
+
+  tarjeta.querySelector(".btn-rechazar").addEventListener("click", () => rechazar(tarjeta));
 
   // Aceptar el precio ofrecido por el cliente
   tarjeta.querySelector(".btn-aceptar").addEventListener("click", () => {

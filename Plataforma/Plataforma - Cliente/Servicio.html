@@ -130,9 +130,10 @@
       <section class="col-right" aria-labelledby="tituloTipo">
         <div>
           <h2 class="section-title" id="tituloTipo">Tipo de servicio</h2>
+          <p class="tipo-vacio" id="tipoVacio">Primero elige una categoría para ver sus tipos de servicio.</p>
 
           <!-- Tipos de Limpieza -->
-          <div class="type-grid" data-grupo="limpieza" role="group" aria-label="Tipos de limpieza">
+          <div class="type-grid" data-grupo="limpieza" role="group" aria-label="Tipos de limpieza" hidden>
             <button type="button" class="type-card" aria-pressed="false">
               <span class="check-badge"><span class="icono-slot icono-check"><img src="assets/iconos/IconoCheck.png" alt=""></span></span>
               <span class="icono-slot icono-tipo"><img src="assets/iconos/IconoLimpiezaGeneral.png" alt=""></span>
@@ -185,7 +186,10 @@
           </div>
         </div>
 
-        <button type="button" class="btn-next" id="btnSiguiente">Siguiente</button>
+        <div class="acciones-siguiente">
+          <p class="error-seleccion" id="errorSeleccion" role="alert" hidden></p>
+          <button type="button" class="btn-next" id="btnSiguiente">Siguiente</button>
+        </div>
       </section>
     </main>
   </div>

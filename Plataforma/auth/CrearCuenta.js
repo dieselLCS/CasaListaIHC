@@ -208,6 +208,10 @@ function cuentaCreada() {
     const boton = document.getElementById("BotonCrearCuenta");
     boton.disabled = true;
 
+    try {
+        sessionStorage.setItem("casalista-tipo-cuenta", formularioProfesional ? "profesional" : "cliente");
+    } catch (error) {}
+
     // setTimeout espera 2000 milisegundos (2 segundos) y luego ejecuta la función.
     // CodigoVerificacion.html está en la misma carpeta (auth), por eso basta con su nombre
     setTimeout(function () {

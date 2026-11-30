@@ -50,14 +50,24 @@ document.addEventListener("keydown", (e) => {
 // =========================================
 const categoryCards = document.querySelectorAll(".category-card");
 const typeGroups = document.querySelectorAll(".type-grid");
+const tipoVacio = document.getElementById("tipoVacio");
+const errorSeleccion = document.getElementById("errorSeleccion");
+
+function ocultarErrorSeleccion() {
+  errorSeleccion.hidden = true;
+  errorSeleccion.textContent = "";
+}
+
+function desmarcar(card) {
+  card.classList.remove("selected");
+  card.setAttribute("aria-pressed", "false");
+}
 
 function marcar(card, grupo) {
-  grupo.forEach((c) => {
-    c.classList.remove("selected");
-    c.setAttribute("aria-pressed", "false");
-  });
+  grupo.forEach(desmarcar);
   card.classList.add("selected");
   card.setAttribute("aria-pressed", "true");
+  ocultarErrorSeleccion();
 }
 
 function seleccionarCategoria(card) {
@@ -67,13 +77,7 @@ function seleccionarCategoria(card) {
   typeGroups.forEach((grupo) => {
     grupo.hidden = grupo.dataset.grupo !== categoria;
   });
-
-  // Al cambiar de categoría se preselecciona el primer tipo visible
-  const grupoActivo = document.querySelector(`.type-grid[data-grupo="${categoria}"]`);
-  const tarjetas = grupoActivo.querySelectorAll(".type-card");
-  const yaSeleccionada = grupoActivo.querySelector(".type-card.selected:not([hidden])");
-  const primera = Array.from(tarjetas).find((t) => !t.hidden);
-  if (!yaSeleccionada && primera) marcar(primera, tarjetas);
+  tipoVacio.hidden = true;
 }
 
 categoryCards.forEach((card) => {
@@ -86,9 +90,6 @@ typeGroups.forEach((grupo) => {
     card.addEventListener("click", () => marcar(card, tarjetas));
   });
 });
-
-// Estado inicial: Limpieza → Limpieza general
-seleccionarCategoria(categoryCards[0]);
 
 // =========================================
 // 4. BUSCADOR
@@ -123,18 +124,32 @@ buscador.addEventListener("input", () => {
   sinResultados.hidden = Boolean(primeraVisible);
 
   const actual = document.querySelector(".category-card.selected");
-  if (primeraVisible && (!actual || actual.hidden)) {
+  if (q && primeraVisible && (!actual || actual.hidden)) {
     seleccionarCategoria(primeraVisible);
   } else if (actual) {
-    // Si el tipo seleccionado quedó oculto, elegir el primer tipo visible
     const grupo = document.querySelector(`.type-grid[data-grupo="${actual.dataset.categoria}"]`);
     const sel = grupo.querySelector(".type-card.selected");
-    if (sel && sel.hidden) {
-      const primera = Array.from(grupo.querySelectorAll(".type-card")).find((t) => !t.hidden);
-      if (primera) marcar(primera, grupo.querySelectorAll(".type-card"));
-    }
+    if (sel && sel.hidden) desmarcar(sel);
   }
 });
+
+const parametros = new URLSearchParams(window.location.search);
+const categoriaInicial = Array.from(categoryCards).find(
+  (card) => card.dataset.categoria === parametros.get("categoria")
+);
+
+if (categoriaInicial) {
+  seleccionarCategoria(categoriaInicial);
+  const tipoInicial = parametros.get("tipo");
+  if (tipoInicial) {
+    const grupo = document.querySelector(`.type-grid[data-grupo="${categoriaInicial.dataset.categoria}"]`);
+    const tarjetas = grupo.querySelectorAll(".type-card");
+    const tarjeta = Array.from(tarjetas).find(
+      (t) => normalizar(t.textContent) === normalizar(tipoInicial)
+    );
+    if (tarjeta) marcar(tarjeta, tarjetas);
+  }
+}
 
 // =========================================
 // 5. BOTÓN SIGUIENTE
@@ -143,7 +158,22 @@ buscador.addEventListener("input", () => {
 document.getElementById("btnSiguiente").addEventListener("click", () => {
   const categoria = document.querySelector(".category-card.selected");
   const tipo = document.querySelector(".type-grid:not([hidden]) .type-card.selected");
-  if (!categoria || !tipo) return;
+
+  if (!categoria) {
+    errorSeleccion.textContent = "Elige una categoría de servicio para continuar.";
+    errorSeleccion.hidden = false;
+    const primeraCategoria = Array.from(categoryCards).find((c) => !c.hidden);
+    if (primeraCategoria) primeraCategoria.focus();
+    return;
+  }
+
+  if (!tipo) {
+    errorSeleccion.textContent = "Elige el tipo de servicio que necesitas.";
+    errorSeleccion.hidden = false;
+    const primerTipo = document.querySelector(".type-grid:not([hidden]) .type-card:not([hidden])");
+    if (primerTipo) primerTipo.focus();
+    return;
+  }
 
   const seleccion = {
     categoria: categoria.querySelector(".category-title").textContent.trim(),

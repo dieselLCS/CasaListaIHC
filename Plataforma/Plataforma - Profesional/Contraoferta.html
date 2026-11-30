@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contraoferta | CasaLista</title>
+  <link rel="icon" href="assets/IconoLogo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Contraoferta.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="Panel.html" class="marca" aria-label="CasaLista, inicio">
+        <img class="marca-icono" src="assets/IconoLogo.png" alt="">
+        <span class="marca-texto">Casa<span>Lista</span></span>
+      </a>
+
+      <div class="topbar-derecha">
+        <button class="campana" type="button" aria-label="Notificaciones, tienes avisos nuevos">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="campana-punto"></span>
+        </button>
+
+        <div class="perfil">
+          <button class="perfil-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+            <span class="perfil-foto" aria-hidden="true">C<span class="perfil-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+            <span class="perfil-datos">
+              <span class="perfil-nombre">Carlos M.</span>
+              <span class="perfil-rol">Profesional verificado</span>
+            </span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+
+          <ul class="dropdown" id="profileMenu" role="menu" hidden>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a></li>
+            <li role="none"><a role="menuitem" href="Agenda.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mi agenda</a></li>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4h12l-2 4 2 4H5"/></svg>Reportar</a></li>
+            <li role="none"><a role="menuitem" href="../Plataforma - Cliente/Servicio.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg>Como cliente</a></li>
+            <li role="none"><a role="menuitem" href="../auth/IniciarSesion.html" class="dropdown-item item-salir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <div class="barra-titulo">
+      <a href="DetalleSolicitud.html" class="btn-volver" id="enlaceVolver" aria-label="Volver al detalle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <h1 class="titulo-pagina">Contraoferta</h1>
+    </div>
+    <p class="subtitulo-pagina">Propón un nuevo precio y elige el motivo. El cliente verá ambos antes de decidir.</p>
+
+    <form class="contraoferta" id="formContraoferta" novalidate>
+      <div class="col-precio">
+        <section class="card card-pad resumen" aria-label="Solicitud">
+          <span class="tile" id="tileTipo"></span>
+          <div class="resumen-info">
+            <h2 class="resumen-titulo" id="tituloSolicitud"></h2>
+            <p class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="metaLugar"></span></p>
+            <p class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="metaCuando"></span></p>
+          </div>
+          <div class="resumen-oferta">
+            <span>Ofrece</span>
+            <strong class="precio" id="ofertaCliente"></strong>
+          </div>
+        </section>
+
+        <section class="card card-pad ajustador" role="group" aria-labelledby="tituloPrecio">
+          <div class="ajustador-cabecera">
+            <h2 class="seccion-titulo" id="tituloPrecio">Tu precio</h2>
+            <span class="chip chip-nuevo" id="diferencia"></span>
+          </div>
+          <div class="ajustador-control">
+            <button type="button" class="btn-cantidad" id="btnMenos" aria-label="Bajar 10 soles">−</button>
+            <output class="monto" id="monto" aria-live="polite"></output>
+            <button type="button" class="btn-cantidad" id="btnMas" aria-label="Subir 10 soles">+</button>
+          </div>
+          <p class="ajustador-ayuda" id="ayudaPrecio"></p>
+          <p class="sugerido"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="sugerido"></span></p>
+        </section>
+      </div>
+
+      <div class="col-motivo">
+        <fieldset class="motivos" id="motivos" aria-describedby="errorMotivo">
+          <legend class="seccion-titulo">Motivo <span class="visible-cliente">(lo verá el cliente)</span></legend>
+          <div class="motivos-lista">
+            <label class="motivo"><input type="radio" name="motivo" value="El trabajo toma más tiempo del estimado"><span class="motivo-caja"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Toma más tiempo</span></span></label>
+            <label class="motivo"><input type="radio" name="motivo" value="Necesito productos o equipos especiales"><span class="motivo-caja"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9h5l1.5 3v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-8z"/><path d="M9.5 9V5.5h3V9"/><path d="M12.5 5.5H16l1 1.5"/><path d="M19.5 4h.01M21 6.5h.01M19.5 9h.01"/></svg><span>Productos especiales</span></span></label>
+            <label class="motivo"><input type="radio" name="motivo" value="Por la distancia y el traslado"><span class="motivo-caja"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Distancia o traslado</span></span></label>
+            <label class="motivo"><input type="radio" name="motivo" value="El espacio es más grande de lo descrito"><span class="motivo-caja"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span>Espacio más grande</span></span></label>
+            <label class="motivo"><input type="radio" name="motivo" value="Otro motivo"><span class="motivo-caja"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Otro motivo</span></span></label>
+          </div>
+          <p class="error" id="errorMotivo"></p>
+        </fieldset>
+
+        <label class="campo-label" for="mensaje">Mensaje para el cliente <span class="opcional" id="mensajeOpcional">(opcional)</span></label>
+        <textarea id="mensaje" class="mensaje" rows="3" maxlength="200" placeholder="Ej. Llevo mis productos y termino en el horario que pediste." aria-describedby="errorMensaje contador"></textarea>
+        <div class="mensaje-pie">
+          <p class="error" id="errorMensaje"></p>
+          <span class="contador" id="contador">0/200</span>
+        </div>
+
+        <section class="vista-previa" aria-labelledby="tituloVista">
+          <h2 class="vista-titulo" id="tituloVista"></h2>
+          <div class="card card-pad vista-card">
+            <span class="perfil-foto vista-foto" aria-hidden="true">C<span class="perfil-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+            <div class="vista-info">
+              <p class="vista-nombre">Carlos M.</p>
+              <p class="vista-rol"><span class="estrella"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.5 9.4l6.6-1z"/></svg></span>4.8 · Profesional verificado</p>
+              <p class="vista-motivo" id="vistaMotivo"></p>
+            </div>
+            <strong class="precio vista-precio" id="vistaPrecio"></strong>
+          </div>
+        </section>
+
+        <div class="acciones">
+          <button type="submit" class="btn btn-amarillo btn-bloque">Enviar contraoferta</button>
+          <a class="btn btn-gris btn-bloque" id="btnCancelar" href="DetalleSolicitud.html">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+  <script src="Contraoferta.js"></script>
+</body>
+</html>

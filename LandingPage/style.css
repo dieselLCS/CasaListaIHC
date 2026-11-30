@@ -123,6 +123,19 @@ input {
     height: 3px;
     border-radius: 2px;
     background: var(--verde);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.MenuToggle:checked ~ .ContenedorDerecha .IconoHamburguesa span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+.MenuToggle:checked ~ .ContenedorDerecha .IconoHamburguesa span:nth-child(2) {
+    opacity: 0;
+}
+
+.MenuToggle:checked ~ .ContenedorDerecha .IconoHamburguesa span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
 }
 
 /* =========================================
@@ -455,6 +468,31 @@ input {
     padding: 10px 12px;
     border-radius: 10px;
     background: var(--blanco);
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.ServicioTarjeta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ServicioTarjeta:focus-visible {
+    outline: 3px solid rgba(7, 105, 93, 0.4);
+    outline-offset: 3px;
+}
+
+.ServicioEnlace {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.ServicioTarjeta:hover .ServicioEnlace {
+    text-decoration: underline;
 }
 
 .ServicioTarjeta img {
@@ -607,6 +645,38 @@ input {
     font-weight: 400;
 }
 
+.BotonRegistroProfesional {
+    margin-top: 28px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: var(--amarillo);
+    color: var(--negro);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.BotonRegistroProfesional:hover {
+    background: var(--amarillo-hover);
+}
+
+.BotonRegistroProfesional:focus-visible {
+    outline: 3px solid var(--blanco);
+    outline-offset: 3px;
+}
+
+.NotaRegistroProfesional {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.85);
+}
+
 .Contenedor2Body5 {
     margin-top: 20px;
 }
@@ -685,6 +755,22 @@ input {
     font-size: 13px;
     line-height: 1.3;
     color: var(--gris-texto);
+}
+
+.EnlaceWhatsApp {
+    font-weight: 700;
+    color: var(--verde);
+    text-underline-offset: 3px;
+}
+
+.EnlaceWhatsApp:hover {
+    color: var(--verde-hover);
+}
+
+.EnlaceWhatsApp:focus-visible {
+    outline: 3px solid rgba(7, 105, 93, 0.4);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .ListaPreguntas {
@@ -948,6 +1034,11 @@ input {
         margin-top: 4px;
         font-size: 15.5px;
         line-height: 1.3;
+    }
+
+    .ServicioEnlace {
+        margin-top: 12px;
+        font-size: 15px;
     }
 
     .Contenedor1PasosParaProfesionales {
@@ -1380,6 +1471,20 @@ input {
         font-size: 17px;
     }
 
+    .BotonRegistroProfesional {
+        display: inline-flex;
+        margin-top: 34px;
+        min-height: 54px;
+        padding: 0 34px;
+        border-radius: 8px;
+        font-size: 17px;
+    }
+
+    .NotaRegistroProfesional {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
     .Contenedor2Body5 {
         margin-top: 0;
         align-self: end;
@@ -1607,5 +1712,187 @@ input {
         padding: 14px 4px 0;
         border-color: #4A4A4A;
         font-size: 14px;
+    }
+}
+
+.VolverInicio {
+    margin-left: auto;
+    padding: 10px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.VolverInicio:hover {
+    text-decoration: underline;
+}
+
+.LegalContenedor {
+    max-width: 860px;
+    padding: 30px 22px 56px;
+}
+
+.LegalTitulo {
+    margin-top: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+}
+
+.LegalFecha {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--gris-texto);
+}
+
+.LegalIntro {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.LegalIndice {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--verde-claro);
+}
+
+.LegalIndice h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.LegalIndice ol {
+    margin-top: 10px;
+    padding-left: 20px;
+    list-style: decimal;
+    display: grid;
+    gap: 6px;
+}
+
+.LegalIndice li {
+    font-size: 14px;
+    color: var(--verde);
+}
+
+.LegalIndice a {
+    font-weight: 600;
+    color: var(--verde);
+    text-decoration: none;
+}
+
+.LegalIndice a:hover {
+    text-decoration: underline;
+}
+
+.LegalSeccion {
+    margin-top: 32px;
+}
+
+.LegalSeccion h2 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.LegalSeccion p,
+.LegalSeccion li {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--gris-texto);
+}
+
+.LegalSeccion ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.BotonVolverLegal {
+    margin-top: 40px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--verde);
+    color: var(--blanco);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.BotonVolverLegal:hover {
+    background: var(--verde-hover);
+}
+
+.VolverInicio:focus-visible,
+.LegalIndice a:focus-visible,
+.BotonVolverLegal:focus-visible {
+    outline: 3px solid rgba(7, 105, 93, 0.4);
+    outline-offset: 3px;
+}
+
+.FooterInferiorLegal {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+@media (min-width: 1024px) {
+    .VolverInicio {
+        font-size: 15px;
+    }
+
+    .LegalContenedor {
+        padding: 56px 0 90px;
+    }
+
+    .LegalTitulo {
+        font-size: 44px;
+        letter-spacing: -0.8px;
+    }
+
+    .LegalFecha {
+        font-size: 14px;
+    }
+
+    .LegalIntro {
+        font-size: 17px;
+    }
+
+    .LegalIndice {
+        padding: 22px 28px;
+    }
+
+    .LegalIndice ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(6, auto);
+        grid-auto-flow: column;
+        column-gap: 40px;
+    }
+
+    .LegalIndice li {
+        font-size: 15px;
+    }
+
+    .LegalSeccion h2 {
+        font-size: 22px;
+    }
+
+    .LegalSeccion p,
+    .LegalSeccion li {
+        font-size: 16px;
+    }
+
+    .BotonVolverLegal {
+        display: inline-flex;
+        padding: 0 34px;
+        min-height: 52px;
+        border-radius: 8px;
     }
 }

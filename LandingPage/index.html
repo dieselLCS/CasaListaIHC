@@ -15,7 +15,7 @@
     <!--
         ICONOS PENDIENTES: los <img> con la clase "Icono" apuntan a img/iconos/.
         Mientras no existan, se reserva su espacio (recuadro punteado).
-        Archivos esperados: IconoCheck.png, IconoCheckAmarillo.png, IconoMenu.png
+        Archivos esperados: IconoCheck.png, IconoCheckAmarillo.png
     -->
 
     <!-- ================= CABECERA ================= -->
@@ -26,8 +26,8 @@
                 <span><span class="TextoLogoCasa">Casa</span><span class="TextoLogoLista">Lista</span></span>
             </a>
 
-            <!-- Menú móvil sin JavaScript: el checkbox abre/cierra la lista -->
-            <input type="checkbox" id="MenuToggle" class="MenuToggle">
+            <!-- Menú móvil: el checkbox abre/cierra la lista -->
+            <input type="checkbox" id="MenuToggle" class="MenuToggle" aria-label="Menú de navegación" aria-controls="NavLink" aria-expanded="false">
 
             <ul class="NavegarLink" id="NavLink">
                 <li><a href="#ComoFunciona">Como Funciona</a></li>
@@ -125,29 +125,32 @@
                 <h2 class="TituloSeccion">Empezamos por lo que más se necesita en casa</h2>
 
                 <div class="Contenedor1Body3">
-                    <article class="ServicioTarjeta">
+                    <a class="ServicioTarjeta" href="../Plataforma/Plataforma - Cliente/Servicio.html?categoria=gasfiteria">
                         <img src="img/ServicioGasfiteria.png" alt="Gasfitero arreglando las tuberías de un lavabo">
                         <div>
                             <h3>Gasfitería</h3>
                             <p>Fugas, atoros, cambio de grifería e instalación de termas.</p>
+                            <span class="ServicioEnlace">Solicitar servicio <span aria-hidden="true">→</span></span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="ServicioTarjeta">
+                    <a class="ServicioTarjeta" href="../Plataforma/Plataforma - Cliente/Servicio.html?categoria=limpieza">
                         <img src="img/ServicioLimpieza.png" alt="Profesional de limpieza limpiando una mesa">
                         <div>
                             <h3>Limpieza</h3>
                             <p>Limpieza general del hogar, cocinas, baños y después de una mudanza.</p>
+                            <span class="ServicioEnlace">Solicitar servicio <span aria-hidden="true">→</span></span>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="ServicioTarjeta">
+                    <a class="ServicioTarjeta" href="../Plataforma/Plataforma - Cliente/Servicio.html?categoria=limpieza&amp;tipo=Limpieza%20Robotizada">
                         <img src="img/ServicioLimpiezaRobotizado.png" alt="Dron limpiando las ventanas de un edificio">
                         <div>
                             <h3><span class="SoloDesktop">Limpieza - Robotizada</span><span class="SoloMovil">Limpieza robotizada</span></h3>
                             <p>Drones para limpiar fachadas, ventanas en altura y superficies de difícil acceso.</p>
+                            <span class="ServicioEnlace">Solicitar servicio <span aria-hidden="true">→</span></span>
                         </div>
-                    </article>
+                    </a>
                 </div>
             </div>
         </section>
@@ -221,6 +224,8 @@
                         <li><img class="Icono IconoCheck" src="img/iconos/IconoCheckBlanco.png" alt="">Negocia tu precio, sin tarifas impuestas</li>
                         <li><img class="Icono IconoCheck" src="img/iconos/IconoCheckBlanco.png" alt="">Llena tus horas libres con servicios cercanos</li>
                     </ul>
+                    <a class="BotonRegistroProfesional" href="../Plataforma/auth/CrearCuentaProfesional.html">Regístrate como profesional</a>
+                    <p class="NotaRegistroProfesional">Verificamos tu identidad y antecedentes antes de activar tu perfil.</p>
                 </div>
                 <div class="Contenedor2Body5">
                     <img class="ParaProfesionalesBody5" src="img/ParaProfesionales.png" alt="Profesional levantando el pulgar junto a un celular con su agenda de servicios">
@@ -270,7 +275,7 @@
                 <div class="Contenedor1Body6">
                     <p class="Etiqueta">PREGUNTAS FRECUENTES</p>
                     <h2 class="TituloSeccion">¿Tienes dudas?</h2>
-                    <p class="TextoBody6">Si no encuentras tu respuesta, escríbenos por WhatsApp.</p>
+                    <p class="TextoBody6">Si no encuentras tu respuesta, <a class="EnlaceWhatsApp" href="https://wa.me/51999999999?text=Hola%20CasaLista%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">escríbenos por WhatsApp</a>.</p>
                 </div>
 
                 <div class="ListaPreguntas">
@@ -358,7 +363,7 @@
             <div class="FooterInferior">
                 <div class="FooterLegal">
                     <span>© 2026 CasaLista</span>
-                    <a href="#">Términos y condiciones</a>
+                    <a href="Terminos.html">Términos y condiciones</a>
                     <a href="#">Política de privacidad</a>
                 </div>
                 <div class="FooterRedes">

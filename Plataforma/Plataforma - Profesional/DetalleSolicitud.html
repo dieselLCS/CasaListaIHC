@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de la solicitud | CasaLista</title>
+  <link rel="icon" href="assets/IconoLogo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="DetalleSolicitud.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="Panel.html" class="marca" aria-label="CasaLista, inicio">
+        <img class="marca-icono" src="assets/IconoLogo.png" alt="">
+        <span class="marca-texto">Casa<span>Lista</span></span>
+      </a>
+
+      <div class="topbar-derecha">
+        <button class="campana" type="button" aria-label="Notificaciones, tienes avisos nuevos">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="campana-punto"></span>
+        </button>
+
+        <div class="perfil">
+          <button class="perfil-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+            <span class="perfil-foto" aria-hidden="true">C<span class="perfil-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+            <span class="perfil-datos">
+              <span class="perfil-nombre">Carlos M.</span>
+              <span class="perfil-rol">Profesional verificado</span>
+            </span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+
+          <ul class="dropdown" id="profileMenu" role="menu" hidden>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a></li>
+            <li role="none"><a role="menuitem" href="Agenda.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mi agenda</a></li>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4h12l-2 4 2 4H5"/></svg>Reportar</a></li>
+            <li role="none"><a role="menuitem" href="../Plataforma - Cliente/Servicio.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg>Como cliente</a></li>
+            <li role="none"><a role="menuitem" href="../auth/IniciarSesion.html" class="dropdown-item item-salir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <div class="barra-titulo">
+      <a href="Panel.html" class="btn-volver" id="enlaceVolver" aria-label="Volver"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+      <h1 class="titulo-pagina">Detalle de la solicitud</h1>
+    </div>
+
+    <p class="sin-conexion" id="sinConexion" role="alert" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>¡Oops! Verifica tu conexión a internet.</p>
+
+    <div class="detalle" id="detalle">
+      <div class="detalle-principal">
+        <section class="card card-pad cabecera-solicitud" aria-labelledby="tituloSolicitud">
+          <span class="tile" id="tileTipo"></span>
+          <div class="cabecera-info">
+            <div class="cabecera-chips">
+              <span class="chip chip-nuevo">Nueva</span>
+              <span class="publicada" id="publicada"></span>
+            </div>
+            <h2 class="cabecera-titulo" id="tituloSolicitud"></h2>
+            <div class="meta-lista">
+              <p class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="metaLugar"></span></p>
+              <p class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="metaCuando"></span></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad precio-movil" aria-label="Precio ofrecido">
+          <div>
+            <p class="precio-etiqueta">El cliente ofrece</p>
+            <p class="precio-grande" id="precioMovil"></p>
+          </div>
+          <div class="precio-extra">
+            <p id="sugeridoMovil"></p>
+            <p id="pagoMovil"></p>
+          </div>
+        </section>
+
+        <section class="seccion" aria-labelledby="tituloDetalles">
+          <h2 class="seccion-titulo" id="tituloDetalles">Detalles del servicio</h2>
+          <ul class="datos-grid">
+            <li class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="dato-texto"><span class="dato-clave">Fecha</span><span class="dato-valor" id="datoFecha"></span></span></li>
+            <li class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="dato-texto"><span class="dato-clave">Hora</span><span class="dato-valor" id="datoHora"></span></span></li>
+            <li class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="dato-texto"><span class="dato-clave">Inmueble</span><span class="dato-valor" id="datoInmueble"></span></span></li>
+            <li class="dato"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l14-14 4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><span class="dato-texto"><span class="dato-clave">Tamaño</span><span class="dato-valor" id="datoTamano"></span></span></li>
+          </ul>
+          <p class="extras"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="datoExtras"></span></p>
+        </section>
+
+        <section class="seccion" aria-labelledby="tituloDescripcion">
+          <h2 class="seccion-titulo" id="tituloDescripcion">Lo que necesita el cliente</h2>
+          <p class="descripcion" id="descripcion"></p>
+        </section>
+
+        <section class="seccion" aria-labelledby="tituloFotos">
+          <h2 class="seccion-titulo" id="tituloFotos">Fotos del cliente</h2>
+          <ul class="fotos" id="fotos"></ul>
+        </section>
+
+        <section class="seccion" aria-labelledby="tituloUbicacion">
+          <h2 class="seccion-titulo" id="tituloUbicacion">Ubicación</h2>
+          <div class="card card-pad ubicacion">
+            <span class="ubicacion-icono"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <p class="ubicacion-distrito" id="ubicacionDistrito"></p>
+              <p class="ubicacion-referencia" id="ubicacionReferencia"></p>
+              <p class="ubicacion-aviso">La dirección exacta aparece cuando el cliente confirma el servicio.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="seccion" aria-labelledby="tituloCliente">
+          <h2 class="seccion-titulo" id="tituloCliente">Cliente</h2>
+          <div class="card card-pad cliente">
+            <span class="avatar-cliente" id="clienteInicial" aria-hidden="true"></span>
+            <div class="cliente-datos">
+              <p class="cliente-nombre" id="clienteNombre"></p>
+              <p class="cliente-info"><span class="estrella"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.5 9.4l6.6-1z"/></svg></span><span id="clienteInfo"></span></p>
+            </div>
+            <span class="chip chip-confirmado"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verificado</span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="detalle-lateral" aria-label="Precio y respuesta">
+        <div class="card card-pad precio-pc">
+          <p class="precio-etiqueta">El cliente ofrece</p>
+          <p class="precio-grande" id="precioPc"></p>
+          <p class="precio-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="sugeridoPc"></span></p>
+          <p class="precio-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span id="pagoPc"></span></p>
+        </div>
+
+        <div class="acciones" id="acciones">
+          <button type="button" class="btn btn-amarillo" id="btnAceptar"></button>
+          <button type="button" class="btn btn-borde" id="btnContraofertar">Contraofertar</button>
+          <button type="button" class="btn btn-rojo-texto" id="btnRechazar">Rechazar</button>
+        </div>
+
+        <p class="estado-respuesta" id="estadoRespuesta" hidden></p>
+
+        <p class="nota-seguridad"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Al confirmar el servicio recibirás un código de seguridad para decírselo al cliente al llegar.</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="hoja" id="hojaRechazo" aria-labelledby="tituloRechazo">
+    <h2 class="hoja-titulo" id="tituloRechazo">¿Rechazar esta solicitud?</h2>
+    <p class="hoja-texto">Ya no aparecerá en tu lista y el cliente seguirá buscando otro profesional. Si quieres, cuéntanos por qué (opcional).</p>
+    <div class="motivos-rechazo" role="group" aria-label="Motivo del rechazo">
+      <label class="motivo-chip"><input type="radio" name="motivoRechazo" value="horario"><span>No tengo ese horario</span></label>
+      <label class="motivo-chip"><input type="radio" name="motivoRechazo" value="lejos"><span>Queda lejos</span></label>
+      <label class="motivo-chip"><input type="radio" name="motivoRechazo" value="precio"><span>El precio es bajo</span></label>
+      <label class="motivo-chip"><input type="radio" name="motivoRechazo" value="otro"><span>Otro motivo</span></label>
+    </div>
+    <div class="hoja-acciones">
+      <button type="button" class="btn btn-gris" id="btnCancelarRechazo">Cancelar</button>
+      <button type="button" class="btn btn-rojo" id="btnConfirmarRechazo">Rechazar</button>
+    </div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+  <script src="DetalleSolicitud.js"></script>
+</body>
+</html>

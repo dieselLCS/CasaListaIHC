@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda actualizada | CasaLista</title>
+  <link rel="icon" href="assets/IconoLogo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="AgendaActualizada.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="Panel.html" class="marca" aria-label="CasaLista, inicio">
+        <img class="marca-icono" src="assets/IconoLogo.png" alt="">
+        <span class="marca-texto">Casa<span>Lista</span></span>
+      </a>
+
+      <div class="topbar-derecha">
+        <button class="campana" type="button" aria-label="Notificaciones, tienes avisos nuevos">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="campana-punto"></span>
+        </button>
+
+        <div class="perfil">
+          <button class="perfil-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+            <span class="perfil-foto" aria-hidden="true">C<span class="perfil-check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+            <span class="perfil-datos">
+              <span class="perfil-nombre">Carlos M.</span>
+              <span class="perfil-rol">Profesional verificado</span>
+            </span>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+
+          <ul class="dropdown" id="profileMenu" role="menu" hidden>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a></li>
+            <li role="none"><a role="menuitem" href="Agenda.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mi agenda</a></li>
+            <li role="none"><a role="menuitem" href="#" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4h12l-2 4 2 4H5"/></svg>Reportar</a></li>
+            <li role="none"><a role="menuitem" href="../Plataforma - Cliente/Servicio.html" class="dropdown-item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg>Como cliente</a></li>
+            <li role="none"><a role="menuitem" href="../auth/IniciarSesion.html" class="dropdown-item item-salir"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="banner" aria-labelledby="tituloBanner">
+      <span class="banner-icono" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <h1 class="banner-titulo" id="tituloBanner">¡Agenda actualizada!</h1>
+        <p class="banner-texto" id="textoBanner"></p>
+      </div>
+    </section>
+
+    <div class="actualizada">
+      <section class="col-dia" aria-labelledby="tituloDia">
+        <div class="seccion-cabecera">
+          <h2 class="seccion-titulo" id="tituloDia"></h2>
+          <a class="enlace-ver" id="enlaceAgenda" href="Agenda.html">Ver agenda<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="card linea-card">
+          <ol class="linea" id="linea"></ol>
+        </div>
+      </section>
+
+      <aside class="col-resumen" aria-label="Resumen">
+        <ul class="stats">
+          <li class="card stat"><span class="tile tile-teal stat-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="stat-texto"><span class="stat-num" id="statServicios"></span><span class="stat-label">Servicios</span></span></li>
+          <li class="card stat"><span class="tile tile-naranja stat-tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3"/><path d="M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></svg></span><span class="stat-texto"><span class="stat-num" id="statIngresos"></span><span class="stat-label" id="statExtra"></span></span></li>
+        </ul>
+
+        <section class="card card-pad nuevo" id="nuevoCard" aria-labelledby="nuevoTitulo" hidden>
+          <span class="chip chip-nuevo">Nuevo servicio</span>
+          <div class="nuevo-cabecera">
+            <span class="tile" id="nuevoTile"></span>
+            <div>
+              <h2 class="nuevo-titulo" id="nuevoTitulo"></h2>
+              <p class="nuevo-cliente" id="nuevoCliente"></p>
+            </div>
+          </div>
+          <ul class="nuevo-lista">
+            <li class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="nuevoHora"></span></li>
+            <li class="meta-linea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="nuevoDireccion"></span></li>
+          </ul>
+          <div class="codigo">
+            <span class="codigo-label">Código de seguridad</span>
+            <span class="codigo-valor" id="nuevoCodigo"></span>
+          </div>
+        </section>
+
+        <div class="acciones">
+          <a class="btn btn-amarillo btn-bloque" id="btnAgenda" href="Agenda.html">Ver agenda completa</a>
+          <a class="btn btn-borde btn-bloque" id="btnMas" href="SolicitudesCercanas.html" hidden>Buscar más solicitudes</a>
+          <a class="btn btn-gris btn-bloque" href="Panel.html">Volver al inicio</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+  <script src="AgendaActualizada.js"></script>
+</body>
+</html>
