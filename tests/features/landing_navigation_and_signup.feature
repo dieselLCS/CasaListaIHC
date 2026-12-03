@@ -19,7 +19,7 @@ Característica: Navegación y landing page de CasaLista
     Dado que el visitante se encuentra en el formulario que solicita su correo electrónico
     Cuando ingresa el correo "abc"
     Y intenta continuar
-    Entonces el sistema debe mostrar el mensaje "Ingresa un correo electrónico válido."
+    Entonces el sistema debe mostrar el mensaje "Ingresa un correo válido (ej. nombre@correo.com)."
     Y debe impedir que continúe con un correo inválido
 
   @US13
@@ -47,10 +47,8 @@ Característica: Navegación y landing page de CasaLista
     Entonces el sistema debe abrir un enlace de WhatsApp
     Y debe dirigir al visitante al chat de CasaLista
 
-  @US28
+    @US28
   Escenario: Abrir los documentos de términos y privacidad
     Dado que el visitante se encuentra en la landing page
-    Cuando selecciona el enlace de Términos y Condiciones
-    Entonces el sistema debe abrir el documento correspondiente
-    Cuando selecciona el enlace de Política de Privacidad
-    Entonces el sistema debe abrir el documento correspondiente
+    Cuando selecciona los enlaces de Términos y Condiciones y Política de Privacidad
+    Entonces el sistema debe abrir los documentos correspondientes

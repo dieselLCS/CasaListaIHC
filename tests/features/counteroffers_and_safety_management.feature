@@ -1,11 +1,11 @@
 # language: es
 
-Característica: Contraofertas y gestión segura de solicitudes
+Característica: Contraofertas y gestión de solicitudes
   Como cliente de CasaLista
   Quiero revisar las contraofertas y gestionar mis solicitudes
   Para elegir un profesional y mantener el control de mis servicios
 
-  @US37
+  @US24
   Escenario: Revisar una contraoferta de un profesional
     Dado que el cliente tiene una solicitud publicada
     Y un profesional envió una contraoferta
@@ -14,14 +14,14 @@ Característica: Contraofertas y gestión segura de solicitudes
     Y debe mostrar el monto propuesto
     Y debe permitir al cliente revisar la propuesta
 
-  @US37
+  @US25
   Escenario: Aceptar una contraoferta
     Dado que el cliente se encuentra revisando una contraoferta
     Cuando acepta la contraoferta del profesional
     Entonces el sistema debe registrar la aceptación
     Y debe actualizar el estado de la solicitud
 
-  @US37
+  @US25
   Escenario: Rechazar una contraoferta
     Dado que el cliente se encuentra revisando una contraoferta
     Cuando rechaza la contraoferta del profesional
